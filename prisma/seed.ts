@@ -18,7 +18,7 @@ async function seedDatabase() {
 
     const creativeNames = ["shinider"]
 
-    const addresses = ["rua pernambuco, 123"]
+    const addresses = ["rua pernambuco, 74"]
     const contactPhone = "(17) 98812-6114"
 
     const services = [
@@ -147,7 +147,10 @@ async function seedDatabase() {
       if (existingBarbershop) {
         await prisma.barbershop.update({
           where: { id: existingBarbershop.id },
-          data: { phones: contactPhone },
+          data: {
+            address: addresses[i],
+            phones: contactPhone,
+          },
         })
 
         const existingServices = await prisma.barbershopService.findMany({
