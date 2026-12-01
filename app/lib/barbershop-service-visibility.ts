@@ -3,6 +3,7 @@ const hiddenServiceNames = new Set([
   "corte de cabelo",
   "pézinho",
   "massagem",
+  "sobrancelha",
 ])
 
 export const isCustomerVisibleService = (name: string) =>

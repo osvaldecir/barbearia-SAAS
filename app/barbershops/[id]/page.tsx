@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { db } from "@/_lib/prisma"
 import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
+import BarbershopContactInfo from "@/components/barbershop-contact-info"
 import BackButton from "../back-button"
 import ServiceItem from "../service-item"
 
@@ -83,6 +84,10 @@ const BarbershopPage = async ({
             </p>
           )}
         </section>
+        <BarbershopContactInfo
+          address={barbershop.address}
+          phone={barbershop.phones}
+        />
         <div className="w-full pt-2">
           <BackButton />
         </div>

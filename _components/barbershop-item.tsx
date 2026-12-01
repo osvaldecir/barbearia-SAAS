@@ -1,6 +1,6 @@
-import { MapPin, MessageCircle, Smartphone } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import BarbershopContactInfo from "@/components/barbershop-contact-info"
 
 type BarbershopItemProps = {
   barbershop: {
@@ -58,37 +58,10 @@ const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
         </div>
       </article>
 
-      <div className="grid grid-cols-1 justify-items-center gap-y-3 px-4 text-sm text-zinc-400 sm:grid-cols-3 sm:gap-x-4">
-        <p className="flex min-w-0 items-center gap-2 break-words">
-          <MapPin
-            aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#f7e257]"
-          />
-          <span>{barbershop.address}</span>
-        </p>
-        <a
-          href={`tel:${phoneDigits}`}
-          className="inline-flex items-center gap-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7e257]"
-        >
-          <Smartphone
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-[#f7e257]"
-          />
-          {barbershop.phones}
-        </a>
-        <a
-          href={`https://wa.me/${whatsappPhone}`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7e257]"
-        >
-          <MessageCircle
-            aria-hidden="true"
-            className="h-4 w-4 text-[#f7e257]"
-          />
-          WhatsApp
-        </a>
-      </div>
+      <BarbershopContactInfo
+        address={barbershop.address}
+        phone={barbershop.phones}
+      />
     </div>
   )
 }
