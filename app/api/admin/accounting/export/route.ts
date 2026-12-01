@@ -63,7 +63,14 @@ export async function GET(request: Request) {
           },
           include: {
             user: { select: { name: true } },
-            barbershopService: { select: { name: true, price: true } },
+            barbershopService: {
+              select: {
+                name: true,
+                price: true,
+                weekdayPrice: true,
+                fridaySaturdayPrice: true,
+              },
+            },
           },
           orderBy: { date: "asc" },
         }),
@@ -106,9 +113,14 @@ export async function GET(request: Request) {
       formatAmount(
         booking.status.toLowerCase() === "confirmed"
           ? getServicePriceForWeekday(
-              booking.barbershopService.name,
               Number(booking.barbershopService.price),
               getBusinessWeekday(booking.date),
+              booking.barbershopService.weekdayPrice === null
+                ? null
+                : Number(booking.barbershopService.weekdayPrice),
+              booking.barbershopService.fridaySaturdayPrice === null
+                ? null
+                : Number(booking.barbershopService.fridaySaturdayPrice),
             )
           : 0,
       ),

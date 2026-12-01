@@ -54,7 +54,14 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     select: {
       id: true,
       date: true,
-      barbershopService: { select: { name: true, price: true } },
+      barbershopService: {
+        select: {
+          name: true,
+          price: true,
+          weekdayPrice: true,
+          fridaySaturdayPrice: true,
+        },
+      },
     },
   })
   if (!booking) {
@@ -65,9 +72,14 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   }
 
   const price = getServicePriceForWeekday(
-    booking.barbershopService.name,
     Number(booking.barbershopService.price),
     getBusinessWeekday(booking.date),
+    booking.barbershopService.weekdayPrice === null
+      ? null
+      : Number(booking.barbershopService.weekdayPrice),
+    booking.barbershopService.fridaySaturdayPrice === null
+      ? null
+      : Number(booking.barbershopService.fridaySaturdayPrice),
   )
   const result = await db.booking.updateMany({
     where: {

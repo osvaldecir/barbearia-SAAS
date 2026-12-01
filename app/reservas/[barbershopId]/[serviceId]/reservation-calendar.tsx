@@ -11,6 +11,8 @@ type ReservationCalendarProps = {
   serviceId: string
   serviceName: string
   servicePrice: number
+  weekdayPrice: number | null
+  fridaySaturdayPrice: number | null
   barbershopName: string
   serviceDuration: number
   closedDates: string[]
@@ -80,6 +82,8 @@ const ReservationCalendar = ({
   serviceId,
   serviceName,
   servicePrice,
+  weekdayPrice,
+  fridaySaturdayPrice,
   barbershopName,
   serviceDuration,
   closedDates,
@@ -201,9 +205,10 @@ const ReservationCalendar = ({
   const selectedSlots = slotsByDate[activeDate] ?? []
   const activeWeekday = new Date(`${activeDate}T12:00:00.000Z`).getUTCDay()
   const activePrice = getServicePriceForWeekday(
-    serviceName,
     servicePrice,
     activeWeekday,
+    weekdayPrice,
+    fridaySaturdayPrice,
   )
 
   const confirmBooking = async () => {

@@ -26,7 +26,7 @@ Qualquer conta Google pode fazer login. Somente `manocanduva@gmail.com`, `manoca
 
 As páginas públicas de [Política de Privacidade](./app/privacidade/page.tsx) e [Termos de Uso](./app/termos/page.tsx) são usadas na configuração do consentimento OAuth do Google.
 
-Na área Gestão, o relatório mensal separa agendamentos previstos, pagamentos registrados e despesas lançadas. O proprietário pode excluir agendamentos, registrar a forma e a data do recebimento, adicionar ou remover despesas e exportar o movimento do mês em CSV. A exclusão de um agendamento também remove seu pagamento do relatório financeiro. O valor previsto usa o preço atual do serviço; o pagamento registrado guarda o valor do serviço no momento do registro. A migração `20261116180000_add_barbershop_accounting` deve ser aplicada antes de publicar a atualização (`npx prisma migrate deploy`).
+Na área Gestão, o relatório mensal separa agendamentos previstos, pagamentos registrados e despesas lançadas. O proprietário pode excluir agendamentos, registrar a forma e a data do recebimento, adicionar ou remover despesas e exportar o movimento do mês em CSV. A exclusão de um agendamento também remove seu pagamento do relatório financeiro. O valor previsto usa o preço atual do serviço; o pagamento registrado guarda o valor do serviço no momento do registro. O link **Editar serviços e imagens** abre `/admin/servicos`, onde é possível alterar preços e imagens usando uma URL HTTPS ou caminho público, sem editar o código. A migração `20261201190000_add_service_schedule_prices` deve ser aplicada antes de publicar a atualização (`npx prisma migrate deploy`); ela mantém os preços atuais de segunda a quinta e de sexta a sábado.
 
 ## Learn More
 

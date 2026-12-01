@@ -82,9 +82,7 @@ const ReservationPage = async ({ params }: ReservationPageProps) => {
         <p className="text-sm font-semibold uppercase tracking-wider text-[#f7e257]">
           Fazer reserva
         </p>
-        <h1 className="mt-3 text-2xl font-bold">
-          Escolha uma data e horário
-        </h1>
+        <h1 className="mt-3 text-2xl font-bold">Escolha uma data e horário</h1>
         <p className="mt-2 leading-7 text-zinc-300">
           {service.name} · {service.barbershop.name}
         </p>
@@ -93,6 +91,14 @@ const ReservationPage = async ({ params }: ReservationPageProps) => {
           serviceId={service.id}
           serviceName={service.name}
           servicePrice={Number(service.price)}
+          weekdayPrice={
+            service.weekdayPrice === null ? null : Number(service.weekdayPrice)
+          }
+          fridaySaturdayPrice={
+            service.fridaySaturdayPrice === null
+              ? null
+              : Number(service.fridaySaturdayPrice)
+          }
           barbershopName={service.barbershop.name}
           serviceDuration={service.duration ?? 30}
           closedDates={closedDays.map((closedDay) =>

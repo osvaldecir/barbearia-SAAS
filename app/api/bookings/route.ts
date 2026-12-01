@@ -99,6 +99,8 @@ export async function POST(request: Request) {
         id: true,
         name: true,
         price: true,
+        weekdayPrice: true,
+        fridaySaturdayPrice: true,
         duration: true,
         barbershopId: true,
       },
@@ -220,9 +222,12 @@ export async function POST(request: Request) {
     select: { id: true, date: true },
   })
   const price = getServicePriceForWeekday(
-    service.name,
     Number(service.price),
     localWeekday,
+    service.weekdayPrice === null ? null : Number(service.weekdayPrice),
+    service.fridaySaturdayPrice === null
+      ? null
+      : Number(service.fridaySaturdayPrice),
   )
 
   return NextResponse.json(

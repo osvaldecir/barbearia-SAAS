@@ -41,12 +41,22 @@ const bookingStatusLabel = (status: string) => {
 
 const getBookingPrice = (booking: {
   date: Date
-  barbershopService: { name: string; price: { toString(): string } }
+  barbershopService: {
+    name: string
+    price: { toString(): string }
+    weekdayPrice: { toString(): string } | null
+    fridaySaturdayPrice: { toString(): string } | null
+  }
 }) =>
   getServicePriceForWeekday(
-    booking.barbershopService.name,
     Number(booking.barbershopService.price),
     getBusinessWeekday(booking.date),
+    booking.barbershopService.weekdayPrice === null
+      ? null
+      : Number(booking.barbershopService.weekdayPrice),
+    booking.barbershopService.fridaySaturdayPrice === null
+      ? null
+      : Number(booking.barbershopService.fridaySaturdayPrice),
   )
 
 export default async function AdminBookingsPage({
@@ -86,7 +96,14 @@ export default async function AdminBookingsPage({
           },
           include: {
             user: { select: { name: true } },
-            barbershopService: { select: { name: true, price: true } },
+            barbershopService: {
+              select: {
+                name: true,
+                price: true,
+                weekdayPrice: true,
+                fridaySaturdayPrice: true,
+              },
+            },
           },
           orderBy: { date: "asc" },
         }),
@@ -143,8 +160,7 @@ export default async function AdminBookingsPage({
     const name = booking.barbershopService.name
     serviceTotals.set(
       name,
-      (serviceTotals.get(name) ?? 0) +
-        toCents(getBookingPrice(booking)),
+      (serviceTotals.get(name) ?? 0) + toCents(getBookingPrice(booking)),
     )
   }
   const monthLabel = formatDate(range.start, {
@@ -190,6 +206,12 @@ export default async function AdminBookingsPage({
               <Download aria-hidden="true" className="h-4 w-4" />
               Exportar CSV
             </a>
+            <Link
+              href="/admin/servicos"
+              className="rounded-lg border border-[#f7e257]/40 px-4 py-2 text-sm font-semibold text-[#f7e257] hover:bg-[#f7e257]/10"
+            >
+              Editar serviços e imagens
+            </Link>
           </div>
         </section>
 
@@ -308,9 +330,7 @@ export default async function AdminBookingsPage({
                       {bookingStatusLabel(booking.status)}
                     </p>
                     <p className="mt-1 text-sm text-[#f7e257]">
-                      {formatCurrency(
-                        toCents(getBookingPrice(booking)),
-                      )}
+                      {formatCurrency(toCents(getBookingPrice(booking)))}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-start gap-2">

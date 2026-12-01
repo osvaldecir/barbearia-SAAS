@@ -63,31 +63,33 @@ model VerificationToken {
 }
 
 model barbershop {
-  id                 String              @id @default(cuid())
+  id                 String                @id @default(cuid())
   name               String
   address            String
   phones             String
   description        String
   imageUrl           String
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
   barbershopServices barbershopService[]
   expenses           barbershopExpense[]
   closedDays         barbershopClosedDay[]
 }
 
 model barbershopService {
-  id           String     @id @default(cuid())
-  name         String
-  description  String
-  imageUrl     String
-  price        Decimal    @db.Decimal(10, 2)
-  duration     Int?
-  barbershopId String
-  barbershop   barbershop @relation(fields: [barbershopId], references: [id])
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  bookings     booking[]
+  id                  String     @id @default(cuid())
+  name                String
+  description         String
+  imageUrl            String
+  price               Decimal    @db.Decimal(10, 2)
+  weekdayPrice        Decimal?   @db.Decimal(10, 2)
+  fridaySaturdayPrice Decimal?   @db.Decimal(10, 2)
+  duration            Int?
+  barbershopId        String
+  barbershop          barbershop @relation(fields: [barbershopId], references: [id])
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  bookings            booking[]
 }
 
 model booking {

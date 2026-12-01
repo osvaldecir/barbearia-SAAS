@@ -16,12 +16,15 @@ const ServiceItem = ({
   initiallySelected = false,
 }: ServiceItemProps) => {
   const [selected, setSelected] = useState(initiallySelected)
-  const prices = getScheduledServicePrices(service.name, Number(service.price))
-  const hasScheduledPrice = [
-    "cabelo",
-    "barba",
-    "cabelo & barba",
-  ].includes(service.name.trim().toLocaleLowerCase("pt-BR"))
+  const prices = getScheduledServicePrices(
+    Number(service.price),
+    service.weekdayPrice === null ? null : Number(service.weekdayPrice),
+    service.fridaySaturdayPrice === null
+      ? null
+      : Number(service.fridaySaturdayPrice),
+  )
+  const hasScheduledPrice =
+    service.weekdayPrice !== null && service.fridaySaturdayPrice !== null
   const durationLabel =
     service.duration != null
       ? service.duration < 60
@@ -53,6 +56,7 @@ const ServiceItem = ({
             aria-hidden="true"
             width={64}
             height={64}
+            unoptimized={!service.imageUrl.startsWith("/")}
             className="h-16 w-16 shrink-0 rounded-xl object-cover shadow-lg shadow-black/40 ring-1 ring-[#f7e257]/30"
           />
           <span className="min-w-0 space-y-1">
