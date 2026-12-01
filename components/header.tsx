@@ -40,12 +40,12 @@ const Header = async () => {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center">
           <Image
-            src="/capa.png"
-            alt="FSW Barber"
+            src="/logo01.png"
+            alt="Schinider Barber Shop"
             width={400}
             height={150}
             priority
-            className="h-auto w-[150px] sm:w-[170px]"
+            className="h-auto w-[170px] sm:w-[190px]"
           />
         </div>
         <div className="flex items-center gap-2">
