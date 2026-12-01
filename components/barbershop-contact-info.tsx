@@ -55,7 +55,7 @@ const BarbershopContactInfo = ({
           aria-hidden="true"
           className="mt-0.5 h-4 w-4 shrink-0 text-[#f7e257]"
         />
-        <span>{address}</span>
+        <span className="whitespace-nowrap text-xs">{address}</span>
       </p>
     </div>
   )
