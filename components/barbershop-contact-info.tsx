@@ -16,13 +16,18 @@ const BarbershopContactInfo = ({
 
   return (
     <div className="grid grid-cols-1 justify-items-center gap-y-3 px-4 text-sm text-zinc-400 sm:grid-cols-4 sm:gap-x-4">
-      <p className="flex min-w-0 items-center gap-2 break-words">
-        <MapPin
+      <a
+        href="https://www.instagram.com/schineider_barbershop/"
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7e257]"
+      >
+        <Camera
           aria-hidden="true"
-          className="mt-0.5 h-4 w-4 shrink-0 text-[#f7e257]"
+          className="h-4 w-4 text-[#f7e257]"
         />
-        <span>{address}</span>
-      </p>
+        Instagram
+      </a>
       <a
         href={`tel:${phoneDigits}`}
         className="inline-flex items-center gap-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7e257]"
@@ -45,18 +50,13 @@ const BarbershopContactInfo = ({
         />
         WhatsApp
       </a>
-      <a
-        href="https://www.instagram.com/schineider_barbershop/"
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7e257]"
-      >
-        <Camera
+      <p className="flex min-w-0 items-center gap-2 break-words">
+        <MapPin
           aria-hidden="true"
-          className="h-4 w-4 text-[#f7e257]"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[#f7e257]"
         />
-        Instagram
-      </a>
+        <span>{address}</span>
+      </p>
     </div>
   )
 }
