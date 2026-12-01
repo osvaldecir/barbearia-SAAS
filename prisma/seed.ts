@@ -84,7 +84,7 @@ async function seedDatabase() {
         description: "Iluminação estratégica para realçar seu estilo.",
         price: 150,
         duration: 120,
-        imageUrl: "/platinado.jpg",
+        imageUrl: "/luzes1.jpg",
       },
       {
         name: "Platinado e corte",
