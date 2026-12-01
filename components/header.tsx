@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { db } from "@/_lib/prisma"
 import { authOptions } from "@/app/lib/auth-options"
+import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
 import { isBarbershopOwner } from "@/app/lib/barbershop-owner"
 import LoginDialog from "@/components/login-dialog"
 import ServiceMenu from "@/components/service-menu"
@@ -32,7 +33,7 @@ const Header = async () => {
   ])
   const visibleServices =
     barbershop?.barbershopServices.filter(
-      (service) => service.name.trim().toLowerCase() !== "shinider",
+      (service) => isCustomerVisibleService(service.name),
     ) ?? []
 
   return (

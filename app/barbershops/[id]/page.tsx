@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 import { db } from "@/_lib/prisma"
+import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
 import BackButton from "../back-button"
 import ServiceItem from "../service-item"
 
@@ -49,7 +50,7 @@ const BarbershopPage = async ({
   }
 
   const visibleServices = barbershop.barbershopServices.filter(
-    (service) => service.name.trim().toLowerCase() !== "shinider",
+    (service) => isCustomerVisibleService(service.name),
   )
 
   return (

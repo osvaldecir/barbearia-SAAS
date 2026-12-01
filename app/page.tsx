@@ -10,6 +10,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { authOptions } from "@/app/lib/auth-options"
+import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
 import ServiceSearch from "@/components/service-search"
 import UserGreeting from "@/components/user-greeting"
 import BarbershopItem from "@/_components/barbershop-item"
@@ -80,7 +81,7 @@ export default async function Home() {
     : []
   const searchableServices = barberShops.flatMap((barbershop) =>
     barbershop.barbershopServices
-      .filter((service) => service.name.trim().toLowerCase() !== "shinider")
+      .filter((service) => isCustomerVisibleService(service.name))
       .map((service) => ({
         ...service,
         barbershopId: barbershop.id,

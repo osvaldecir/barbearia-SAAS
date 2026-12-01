@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { db } from "@/_lib/prisma"
+import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
 import ReservationCalendar from "./reservation-calendar"
 
 type ReservationPageProps = {
@@ -25,7 +26,7 @@ const ReservationPage = async ({ params }: ReservationPageProps) => {
     },
   })
 
-  if (!service) {
+  if (!service || !isCustomerVisibleService(service.name)) {
     notFound()
   }
 

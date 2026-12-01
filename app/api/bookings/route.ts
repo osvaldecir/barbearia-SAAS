@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth"
 import { NextResponse } from "next/server"
 import { authOptions } from "@/app/lib/auth-options"
 import { isBrazilianNationalHoliday } from "@/app/lib/brazilian-national-holidays"
+import { isCustomerVisibleService } from "@/app/lib/barbershop-service-visibility"
 import { getServicePriceForWeekday } from "@/app/lib/service-pricing"
 import { db } from "@/_lib/prisma"
 
@@ -122,6 +123,12 @@ export async function POST(request: Request) {
   if (!service) {
     return NextResponse.json(
       { error: "O serviço selecionado não foi encontrado." },
+      { status: 404 },
+    )
+  }
+  if (!isCustomerVisibleService(service.name)) {
+    return NextResponse.json(
+      { error: "O serviço selecionado não está disponível." },
       { status: 404 },
     )
   }
