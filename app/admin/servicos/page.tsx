@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { authOptions } from "@/app/lib/auth-options"
 import { isBarbershopOwner } from "@/app/lib/barbershop-owner"
 import { db } from "@/_lib/prisma"
+import ServiceCreateForm from "./service-create-form"
 import ServiceEditor from "./service-editor"
 
 export default async function AdminServicesPage() {
@@ -51,31 +52,34 @@ export default async function AdminServicesPage() {
         </header>
 
         {barbershop ? (
-          barbershop.barbershopServices.length > 0 ? (
-            <section aria-label="Editar serviços" className="space-y-4">
-              {barbershop.barbershopServices.map((service) => (
-                <ServiceEditor
-                  key={service.id}
-                  service={{
-                    ...service,
-                    price: Number(service.price),
-                    weekdayPrice:
-                      service.weekdayPrice === null
-                        ? null
-                        : Number(service.weekdayPrice),
-                    fridaySaturdayPrice:
-                      service.fridaySaturdayPrice === null
-                        ? null
-                        : Number(service.fridaySaturdayPrice),
-                  }}
-                />
-              ))}
-            </section>
-          ) : (
-            <p className="rounded-xl border border-white/10 bg-[#121212] p-6 text-sm text-zinc-400">
-              Ainda não há serviços cadastrados nesta barbearia.
-            </p>
-          )
+          <>
+            <ServiceCreateForm />
+            {barbershop.barbershopServices.length > 0 ? (
+              <section aria-label="Editar serviços" className="space-y-4">
+                {barbershop.barbershopServices.map((service) => (
+                  <ServiceEditor
+                    key={service.id}
+                    service={{
+                      ...service,
+                      price: Number(service.price),
+                      weekdayPrice:
+                        service.weekdayPrice === null
+                          ? null
+                          : Number(service.weekdayPrice),
+                      fridaySaturdayPrice:
+                        service.fridaySaturdayPrice === null
+                          ? null
+                          : Number(service.fridaySaturdayPrice),
+                    }}
+                  />
+                ))}
+              </section>
+            ) : (
+              <p className="rounded-xl border border-white/10 bg-[#121212] p-6 text-sm text-zinc-400">
+                Ainda não há serviços cadastrados nesta barbearia.
+              </p>
+            )}
+          </>
         ) : (
           <p className="rounded-xl border border-white/10 bg-[#121212] p-6 text-sm text-zinc-400">
             Não foi possível encontrar a barbearia.
