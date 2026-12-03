@@ -199,13 +199,22 @@ export default async function AdminBookingsPage({
                 Ver mês
               </button>
             </form>
-            <a
-              href={`/api/admin/accounting/export?month=${month}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#f7e257] px-4 py-2 text-sm font-semibold text-black"
-            >
-              <Download aria-hidden="true" className="h-4 w-4" />
-              Exportar CSV
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={`/api/admin/accounting/export?month=${month}`}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#f7e257] px-4 py-2 text-sm font-semibold text-black"
+              >
+                <Download aria-hidden="true" className="h-4 w-4" />
+                CSV do mês
+              </a>
+              <a
+                href={`/api/admin/accounting/export?year=${month.slice(0, 4)}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#f7e257]/40 px-4 py-2 text-sm font-semibold text-[#f7e257] hover:bg-[#f7e257]/10"
+              >
+                <Download aria-hidden="true" className="h-4 w-4" />
+                CSV de {month.slice(0, 4)}
+              </a>
+            </div>
             <Link
               href="/admin/servicos"
               className="rounded-lg border border-[#f7e257]/40 px-4 py-2 text-sm font-semibold text-[#f7e257] hover:bg-[#f7e257]/10"

@@ -4,7 +4,9 @@ import { authOptions } from "@/app/lib/auth-options"
 import {
   accountingTimeZone,
   getAccountingMonthRange,
+  getAccountingYearRange,
   isValidAccountingMonth,
+  isValidAccountingYear,
 } from "@/app/lib/accounting"
 import { isBarbershopOwner } from "@/app/lib/barbershop-owner"
 import {
@@ -41,14 +43,33 @@ export async function GET(request: Request) {
     )
   }
 
-  const month = new URL(request.url).searchParams.get("month")
-  if (!month || !isValidAccountingMonth(month)) {
-    return NextResponse.json(
-      { error: "Informe um mês válido." },
+  const searchParams = new URL(request.url).searchParams
+  const month = searchParams.get("month")
+  const year = searchParams.get("year")
+  const invalidPeriodResponse = () =>
+    NextResponse.json(
+      { error: "Informe um mês ou ano válido para o relatório." },
       { status: 400 },
     )
+  if (searchParams.has("month") === searchParams.has("year")) {
+    return invalidPeriodResponse()
   }
-  const range = getAccountingMonthRange(month)
+
+  let range: { start: Date; end: Date }
+  let reportPeriod: string
+  if (searchParams.has("month")) {
+    if (!month || !isValidAccountingMonth(month)) {
+      return invalidPeriodResponse()
+    }
+    range = getAccountingMonthRange(month)
+    reportPeriod = month
+  } else {
+    if (!year || !isValidAccountingYear(year)) {
+      return invalidPeriodResponse()
+    }
+    range = getAccountingYearRange(year)
+    reportPeriod = year
+  }
   const barbershop = await db.barbershop.findFirst({
     where: { name: { equals: "shinider", mode: "insensitive" } },
     select: { id: true },
@@ -147,7 +168,7 @@ export async function GET(request: Request) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="contabilidade-${month}.csv"`,
+      "Content-Disposition": `attachment; filename="contabilidade-${reportPeriod}.csv"`,
       "Cache-Control": "no-store",
     },
   })
