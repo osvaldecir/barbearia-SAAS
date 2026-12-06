@@ -34,12 +34,7 @@ const BarbershopContactInfo = ({
           aria-hidden="true"
           className="h-4 w-4 shrink-0 text-[#f7e257]"
         />
-        <span className="flex min-w-0 flex-col leading-tight">
-          <span>Instagram</span>
-          <span className="max-w-full break-all text-xs">
-            @schineider_barbershop
-          </span>
-        </span>
+        Instagram
       </a>
       <a
         href={`tel:${phoneDigits}`}
