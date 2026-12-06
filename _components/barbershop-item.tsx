@@ -21,7 +21,7 @@ const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
 
   return (
     <div className="space-y-3">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#f7e257]/35 hover:shadow-xl hover:shadow-black/30">
+      <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#f7e257]/35 hover:shadow-xl hover:shadow-black/30">
         <div className="relative h-44 w-full overflow-hidden bg-[#1a1a1a]">
           <Image
             src={barbershop.imageUrl || "/logo2.png"}
@@ -61,6 +61,7 @@ const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
       <BarbershopContactInfo
         address={barbershop.address}
         phone={barbershop.phones}
+        compact
       />
     </div>
   )
