@@ -18,7 +18,7 @@ const BarbershopContactInfo = ({
 
   return (
     <div
-      className={`grid grid-cols-1 justify-items-center gap-y-3 px-4 text-sm text-zinc-400 ${
+      className={`grid grid-cols-1 justify-items-start gap-y-3 px-4 text-sm text-zinc-400 ${
         compact
           ? "sm:grid-cols-2 sm:gap-x-6"
           : "sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-4"
