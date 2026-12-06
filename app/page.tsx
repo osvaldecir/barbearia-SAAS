@@ -35,9 +35,6 @@ export default async function Home() {
       },
       select: {
         id: true,
-        name: true,
-        description: true,
-        imageUrl: true,
         address: true,
         phones: true,
         barbershopServices: {
