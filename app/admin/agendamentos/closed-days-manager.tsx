@@ -89,7 +89,8 @@ export default function ClosedDaysManager({
             type="date"
             min={initialDate}
             max="2050-12-31"
-            className="rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white"
+            style={{ colorScheme: "dark", WebkitTextFillColor: "#fff" }}
+            className="rounded-lg border border-white/10 bg-[#1a1a1a] px-3 py-2 text-sm text-white"
           />
         </label>
         <button
