@@ -1,5 +1,6 @@
 "use client"
 
+import { CalendarDays } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
@@ -83,15 +84,24 @@ export default function ClosedDaysManager({
       >
         <label className="grid gap-1 text-xs text-zinc-400">
           Data que ficará fechada
-          <input
-            name="date"
-            required
-            type="date"
-            min={initialDate}
-            max="2050-12-31"
-            style={{ colorScheme: "dark", WebkitTextFillColor: "#fff" }}
-            className="rounded-lg border border-white/10 bg-[#1a1a1a] px-3 py-2 text-sm text-white"
-          />
+          <span className="relative block w-40">
+            <input
+              name="date"
+              required
+              type="date"
+              min={initialDate}
+              max="2050-12-31"
+              style={{ colorScheme: "dark", WebkitTextFillColor: "#fff" }}
+              className="closed-day-date-input peer h-10 w-full rounded-lg border border-white/10 bg-[#1a1a1a] px-3 pr-9 text-sm text-white"
+            />
+            <span className="pointer-events-none absolute inset-y-0 left-3 hidden items-center text-sm text-zinc-400 peer-invalid:flex">
+              dd/mm/aaaa
+            </span>
+            <CalendarDays
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f7e257]"
+            />
+          </span>
         </label>
         <button
           type="submit"

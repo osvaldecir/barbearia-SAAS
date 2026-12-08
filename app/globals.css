@@ -45,4 +45,12 @@
     filter: brightness(0) saturate(100%) invert(88%) sepia(68%) saturate(581%)
       hue-rotate(4deg) brightness(103%) contrast(97%);
   }
+
+  .closed-day-date-input::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
+
+  .closed-day-date-input::-webkit-datetime-edit {
+    color: #fff;
+  }
 }
